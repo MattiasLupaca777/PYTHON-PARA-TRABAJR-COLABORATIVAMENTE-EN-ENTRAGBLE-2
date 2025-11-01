@@ -1,0 +1,236 @@
+"""
+SISTEMA DE GESTIÓN DE CLÍNICA MÉDICA
+Autores del grupo:
+- Avendaño Casapia, Dorian Máximo Lucas
+- Hualpa Flores, Cesar Fernando
+- Lupaca Calani, Mattias Alessandro
+- Rivera Chucuya, Leonel Mathias
+- Peralta Sebán, Daniel Sebastián
+"""
+
+# SISTEMA DE GESTIÓN DE ALMACÉN - ENTREGABLE 1
+# =============================================================================
+# DECLARACIÓN DE VARIABLES
+# =============================================================================
+# Variables globales con prefijo g_
+g_dic_usuarios = {
+    "admin": {"password": "admin123", "nombre": "Administrador", "email": "admin@almacen.com"}
+}
+
+g_lst_productos = []  # Variable de tipo arreglo (lista)
+g_txt_usuario_actual = None  # Variable global para sesión activa
+
+# AUTOR: [Avendaño Casapia, Dorian Máximo Lucas]
+def registrar_usuario():
+    """Función para registrar nuevos usuarios"""
+    print("\n" + "="*40)
+    print("          REGISTRO DE USUARIO")
+    print("="*40)
+    
+    # Variables locales con prefijos según tipo
+    txt_usuario = input("Nombre de usuario: ")
+    
+    # Verificar si el usuario ya existe
+    if txt_usuario in g_dic_usuarios:
+        print("Error: El usuario ya existe")
+        return False
+    
+    txt_nombre = input("Nombre completo: ")
+    txt_email = input("Email: ")
+    txt_password = input("Contraseña: ")
+    
+    # Variable booleana para validación
+    bol_campos_llenos = txt_usuario and txt_nombre and txt_email and txt_password
+    
+    if bol_campos_llenos:
+        # Guardar el nuevo usuario
+        g_dic_usuarios[txt_usuario] = {
+            "password": txt_password,
+            "nombre": txt_nombre,
+            "email": txt_email
+        }
+        print("Usuario registrado exitosamente!")
+        return True
+    else:
+        print("Error: Todos los campos son obligatorios")
+        return False
+
+# AUTOR: [Hualpa Flores, Cesar Fernando]
+def iniciar_sesion():
+    """Función para iniciar sesión en el sistema"""
+    global g_txt_usuario_actual
+    
+    print("\n" + "="*40)
+    print("          INICIO DE SESIÓN")
+    print("="*40)
+    
+    # Variables locales para credenciales
+    txt_usuario = input("Usuario: ")
+    txt_password = input("Contraseña: ")
+    
+    # Variables booleanas para validación
+    bol_usuario_existe = txt_usuario in g_dic_usuarios
+    bol_password_correcto = bol_usuario_existe and g_dic_usuarios[txt_usuario]["password"] == txt_password
+    
+    if bol_usuario_existe and bol_password_correcto:
+        g_txt_usuario_actual = txt_usuario
+        print(f"\n¡Bienvenido {g_dic_usuarios[txt_usuario]['nombre']}!")
+        return True
+    else:
+        print("\nError: Usuario o contraseña incorrectos")
+        return False
+
+# AUTOR: [Lupaca Calani, Mattias Alessandro]
+def gestion_productos():
+    """Función para gestión de productos"""
+    print("\n--- GESTIÓN DE PRODUCTOS ---")
+    
+    while True:
+        print("1. Agregar producto")
+        print("2. Ver productos")
+        print("3. Volver")
+        
+        txt_opcion = input("Opción: ")
+        
+        if txt_opcion == "1":
+            # Variables para nuevo producto
+            txt_codigo = input("Código: ")
+            txt_nombre = input("Nombre: ")
+            
+            try:
+                int_cantidad = int(input("Cantidad: "))
+            except ValueError:
+                print("Error: La cantidad debe ser un número")
+                continue
+            
+            # Lista temporal para producto (variable de tipo arreglo)
+            lst_producto = [txt_codigo, txt_nombre, int_cantidad]
+            g_lst_productos.append(lst_producto)
+            print("Producto agregado!")
+            
+        elif txt_opcion == "2":
+            # Ver productos
+            print("\n--- PRODUCTOS ---")
+            if g_lst_productos:
+                for lst_prod in g_lst_productos:
+                    print(f"Código: {lst_prod[0]}, Nombre: {lst_prod[1]}, Cantidad: {lst_prod[2]}")
+            else:
+                print("No hay productos registrados")
+                
+        elif txt_opcion == "3":
+            break
+        else:
+            print("Opción inválida")
+        
+        input("Presione Enter para continuar...")
+
+# AUTOR: [Rivera Chucuya, Leonel Mathias]
+def gestion_inventarios():
+    """Función para gestión de inventarios"""
+    print("\nMódulo de gestión de inventarios en proceso")
+
+# AUTOR: [Rivera Chucuya, Leonel Mathias]
+def reportes_consultas():
+    """Función para reportes y consultas"""
+    print("\nMódulo de Reportes y Consultas")
+    print("(Esta funcionalidad se implementará en el siguiente entregable)")
+
+# AUTOR: [Rivera Chucuya, Leonel Mathias]
+def configuracion_sistema():
+    """Función para configuración del sistema"""
+    print("\nMódulo de Configuración del Sistema")
+    print("(Esta funcionalidad se implementará en el siguiente entregable)")
+
+# AUTOR: [Rivera Chucuya, Leonel Mathias]
+def mostrar_menu_login():
+    """Función que muestra el menú de login/registro"""
+    print("\n" + "="*40)
+    print("     SISTEMA DE GESTIÓN DE ALMACÉN")
+    print("="*40)
+    print("1. Iniciar Sesión")
+    print("2. Registrarse")
+    print("3. Salir")
+    print("="*40)
+
+# AUTOR: [Rivera Chucuya, Leonel Mathias]
+def mostrar_menu_principal():
+    """Función que muestra el menú principal del sistema"""
+    print("\n" + "="*40)
+    print("     MENÚ PRINCIPAL - SISTEMA ALMACÉN")
+    print("="*40)
+    print("1. Gestión de Productos")
+    print("2. Gestión de Inventario") 
+    print("3. Reportes y Consultas")
+    print("4. Configuración del Sistema")
+    print("5. Cerrar Sesión")
+    print("="*40)
+
+# AUTOR: [Peralta Sebán, Daniel Sebastián]
+def main():
+    global g_txt_usuario_actual
+    
+    print("BIENVENIDO AL SISTEMA DE GESTIÓN DE ALMACÉN")
+    
+    # Loop principal del programa
+    while True:
+        # Si no hay usuario logueado, mostrar menú de login/registro
+        if g_txt_usuario_actual is None:
+            mostrar_menu_login()
+            
+            try:
+                txt_opcion = input("\nSeleccione una opción (1-3): ")
+                
+                if txt_opcion == "1":
+                    if iniciar_sesion():
+                        continue  # Ir al menú principal si login es exitoso
+                    else:
+                        input("Presione Enter para continuar...")
+                        
+                elif txt_opcion == "2":
+                    registrar_usuario()
+                    input("Presione Enter para continuar...")
+                    
+                elif txt_opcion == "3":
+                    print("¡Hasta pronto!")
+                    break
+                else:
+                    print("Error: Opción no válida")
+                    input("Presione Enter para continuar...")
+                    
+            except Exception as e:
+                print(f"Error: {e}")
+                input("Presione Enter para continuar...")
+                
+        else:
+            # Si hay usuario logueado, mostrar menú principal
+            mostrar_menu_principal()
+            
+            # Capturar opción del usuario
+            try:
+                txt_opcion = input("\nSeleccione una opción (1-5): ")
+                
+                # Procesar opción seleccionada
+                if txt_opcion == "1":
+                    gestion_productos()
+                elif txt_opcion == "2":
+                    gestion_inventarios()
+                elif txt_opcion == "3":
+                    reportes_consultas()
+                elif txt_opcion == "4":
+                    configuracion_sistema()
+                elif txt_opcion == "5":
+                    print(f"\nSesión cerrada. ¡Hasta pronto {g_dic_usuarios[g_txt_usuario_actual]['nombre']}!")
+                    g_txt_usuario_actual = None
+                    continue
+                else:
+                    print("Error: Opción no válida")
+                    
+            except Exception as e:
+                print(f"Error: {e}")
+            
+            # Pausa antes de continuar
+            input("\nPresione Enter para continuar...")
+
+# Punto de entrada del programa
+if __name__ == "__main__":
+    main()
