@@ -16,7 +16,7 @@ Autores del grupo:
 g_dic_usuarios = {
     "admin": {"password": "admin123", "nombre": "Administrador", "email": "admin@almacen.com"}
 }
-
+class
 g_lst_productos = []  # Variable de tipo arreglo (lista)
 g_txt_usuario_actual = None  # Variable global para sesión activa
 
